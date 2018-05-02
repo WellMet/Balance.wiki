@@ -25,4 +25,23 @@ Welcome to the code repo for UA Balance - Android.
 * The Settings screen code is implemented in Configs.java, and the GUI done in the fragment_settings.xml layout
 * Local settings can be adjusted in the settings tab. Goal adjustments are done on the settings tab as well.
 
+## Backend
+**Controller.java**
+* Contains the user
+* Keeps track of state and chosen options
+
+**Profile.java**
+* The 'user', contains the voice generator, goals, settings, and data
+* Reads and writes these settings to/from file
+
+**VoiceGeneration.java**
+* Contains the TTS engine, and methods to generate commands based on X duration - scaled by speed
+* Stores the intro and outro commands
+
+**Data.java**
+* Contains the history data.  This data is a HashMap of an ArrayList of HashMaps, specifically: 
+     `HashMap<String, ArrayList<HashMap<String, Int>`
+* This class also reads/writes history data to/from file
+* To add an online database to this class, choose your database style of choice (preferably a NoSQL one). Establish a connection to the database within the class parameters. Modify writeData() and readData() to source from the database connection instead of local history.
+
 
